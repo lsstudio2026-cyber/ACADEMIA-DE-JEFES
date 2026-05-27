@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEFES Sistema - De Barbero a Dueño en 90 Días</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Archivo+Black&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0A0A0A;
+            --white: #FAFAFA;
+            --accent: #B88A2A;
+            --accent-dark: #7A5516;
+            --gray: #B8B8B8;
+            --gray-light: #161616;
+            --yellow: #E7B93D;
+            --surface: #111111;
+            --surface-soft: #1A1A1A;
+            --gold-soft: rgba(184, 138, 42, 0.24);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: radial-gradient(circle at 72% 24%, rgba(184, 138, 42, 0.18), transparent 36%), var(--black);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(3rem, 10vw, 8rem);
+            line-height: 0.95;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            animation: slideIn 0.8s ease-out 0.2s both;
+        }
+
+        .hero h1 .highlight {
+            color: var(--accent);
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            max-width: 800px;
+            margin-bottom: 3rem;
+            font-weight: 500;
+            opacity: 0.9;
+            animation: slideIn 0.8s ease-out 0.4s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 4rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            animation: slideIn 0.8s ease-out 0.6s both;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 5vw, 5rem);
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        .cta-primary {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            padding: 1.5rem 3rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: slideIn 0.8s ease-out 0.8s both;
+        }
+
+        .cta-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-dark);
+            transition: left 0.3s ease;
+        }
+
+        .cta-primary:hover::before {
+            left: 0;
+        }
+
+        .cta-primary span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .video-section {
+            padding: 8rem 2rem;
+            background: var(--surface);
+            color: var(--white);
+        }
+
+        .video-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .video-content h2,
+        .about-text h2,
+        .method h2,
+        .testimonials h2,
+        .lead-magnet h2,
+        .pricing h2 {
+            font-family: 'Archivo Black', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .video-content h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            overflow: hidden;
+            max-width: 100%;
+            background: var(--black);
+            display: block;
+            aspect-ratio: 16 / 9;
+            border: 2px solid var(--accent);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
+        }
+
+        .video-cover {
+            display: block;
+            position: relative;
+            height: 100%;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .video-cover img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center 34%;
+            opacity: 0.82;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .video-cover::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(10,10,10,0.6), rgba(10,10,10,0.08));
+            z-index: 1;
+        }
+
+        .video-cover:hover img {
+            transform: scale(1.03);
+            opacity: 1;
+        }
+
+        .play-button {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            z-index: 2;
+            width: clamp(72px, 10vw, 112px);
+            height: clamp(72px, 10vw, 112px);
+            border-radius: 50%;
+            background: var(--accent);
+            transform: translate(-50%, -50%);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .play-button::after {
+            content: '';
+            position: absolute;
+            left: 42%;
+            top: 32%;
+            border-top: clamp(13px, 2vw, 21px) solid transparent;
+            border-bottom: clamp(13px, 2vw, 21px) solid transparent;
+            border-left: clamp(20px, 3vw, 33px) solid var(--white);
+        }
+
+        .video-cover-label {
+            position: absolute;
+            left: clamp(1.5rem, 4vw, 3rem);
+            bottom: clamp(1.5rem, 4vw, 3rem);
+            z-index: 2;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(1.4rem, 3vw, 2.2rem);
+            letter-spacing: 2px;
+            text-shadow: 0 4px 22px rgba(0, 0, 0, 0.7);
+        }
+
+        .video-direct-link {
+            display: inline-block;
+            margin-top: 1.25rem;
+            background: var(--black);
+            color: var(--white);
+            padding: 0.9rem 1.4rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .video-direct-link:hover {
+            background: var(--accent);
+        }
+
+        .about-sharim {
+            padding: 8rem 2rem;
+            background: var(--black);
+            color: var(--white);
+            position: relative;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            min-height: 600px;
+            background: var(--black);
+            border: 1px solid var(--gold-soft);
+            box-shadow: 22px 22px 0 rgba(184, 138, 42, 0.14);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            border: 4px solid var(--accent);
+            z-index: 1;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-text h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 2rem;
+            line-height: 1;
+        }
+
+        .about-text h2 .accent {
+            color: var(--accent);
+        }
+
+        .about-credentials {
+            background: var(--surface);
+            color: var(--white);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 4px solid var(--accent);
+            border-top: 1px solid var(--gold-soft);
+            border-right: 1px solid var(--gold-soft);
+            border-bottom: 1px solid var(--gold-soft);
+        }
+
+        .about-credentials h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .about-credentials ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .about-credentials li {
+            padding: 0.5rem 0 0.5rem 1.5rem;
+            position: relative;
+        }
+
+        .about-credentials li::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .about-story {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .method {
+            padding: 8rem 2rem;
+            background: var(--black);
+            color: var(--white);
+            position: relative;
+        }
+
+        .method::before {
+            content: 'MÉTODO';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 20rem;
+            opacity: 0.03;
+            z-index: 1;
+            white-space: nowrap;
+        }
+
+        .method-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .method h2,
+        .testimonials h2,
+        .pricing h2 {
+            font-size: clamp(2.5rem, 5vw, 5rem);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .method-subtitle,
+        .testimonials-subtitle,
+        .pricing-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            margin-bottom: 5rem;
+        }
+
+        .method-subtitle {
+            opacity: 0.8;
+        }
+
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .pillar {
+            border: 2px solid var(--gold-soft);
+            padding: 3rem 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .pillar:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+        }
+
+        .pillar-number {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 6rem;
+            position: absolute;
+            top: -3rem;
+            left: 2rem;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .pillar h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            margin-top: 2rem;
+        }
+
+        .pillar-tags {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .testimonials,
+        .pricing {
+            padding: 8rem 2rem;
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .testimonials-content,
+        .pricing-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonials-subtitle,
+        .pricing-subtitle {
+            color: var(--gray);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .testimonial-card {
+            background: var(--surface);
+            color: var(--white);
+            padding: 3rem;
+            position: relative;
+            border-left: 4px solid var(--accent);
+            border-top: 1px solid var(--gold-soft);
+            border-right: 1px solid var(--gold-soft);
+            border-bottom: 1px solid var(--gold-soft);
+            transition: transform 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: scale(1.03);
+        }
+
+        .testimonial-quote {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .testimonial-result {
+            background: var(--accent);
+            color: var(--white);
+            padding: 1rem;
+            margin: 2rem 0;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            background:
+                linear-gradient(135deg, rgba(255, 61, 0, 0.35), rgba(255, 214, 0, 0.2)),
+                var(--gray);
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            position: relative;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            color: var(--white);
+        }
+
+        .author-avatar::before {
+            content: attr(data-initials);
+        }
+
+        .author-avatar img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .lead-magnet {
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, #0A0A0A 0%, #17120A 54%, #0A0A0A 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lead-magnet::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+
+        .lead-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(280px, 0.85fr) 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .lead-image {
+            border: 3px solid var(--accent);
+            background: var(--black);
+            box-shadow: 18px 18px 0 rgba(184, 138, 42, 0.2);
+            overflow: hidden;
+        }
+
+        .lead-image img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .lead-copy {
+            text-align: left;
+        }
+
+        .lead-magnet h2 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .lead-magnet p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 1.2rem 1.5rem;
+            font-size: 1rem;
+            border: 1px solid var(--accent);
+            background: var(--surface);
+            color: var(--white);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .email-input:focus {
+            outline: 2px solid var(--yellow);
+        }
+
+        .email-submit {
+            background: var(--black);
+            color: var(--white);
+            padding: 1.2rem 2.5rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .email-submit:hover {
+            background: var(--accent-dark);
+        }
+
+        .privacy-note {
+            font-size: 0.8rem;
+            margin-top: 1rem;
+            opacity: 0.8;
+        }
+
+        .tiers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .tier {
+            border: 2px solid var(--gold-soft);
+            padding: 3rem 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+            background: var(--surface);
+            color: var(--white);
+            box-shadow: 0 18px 55px rgba(0, 0, 0, 0.34);
+        }
+
+        .tier-image {
+            margin: -1.5rem -0.75rem 2rem;
+            border: 2px solid var(--accent);
+            background: var(--black);
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+        }
+
+        .tier-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .tier.featured {
+            background: linear-gradient(180deg, #15110A 0%, #0A0A0A 100%);
+            color: var(--white);
+            transform: scale(1.05);
+            border-color: var(--accent);
+        }
+
+        .tier:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .tier.featured:hover {
+            transform: translateY(-10px) scale(1.07);
+        }
+
+        .tier-badge {
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .tier h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .tier-duration {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 2rem;
+        }
+
+        .tier-price {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .price-old {
+            font-size: 1.5rem;
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+
+        .price-current {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(2.2rem, 4vw, 3rem);
+            color: var(--accent);
+        }
+
+        .tier.featured .price-current {
+            color: var(--yellow);
+        }
+
+        .tier-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .tier-features li {
+            padding: 0.8rem 0 0.8rem 1.5rem;
+            position: relative;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .tier.featured .tier-features li {
+            border-bottom-color: rgba(255,255,255,0.1);
+        }
+
+        .tier-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .tier.featured .tier-features li::before {
+            color: var(--yellow);
+        }
+
+        .tier-features li.disabled {
+            opacity: 0.3;
+            text-decoration: line-through;
+        }
+
+        .tier-cta {
+            width: 100%;
+            background: var(--black);
+            color: var(--white);
+            padding: 1.2rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .tier-cta:hover {
+            background: var(--accent);
+        }
+
+        .tier.featured .tier-cta {
+            background: var(--accent);
+        }
+
+        .tier.featured .tier-cta:hover {
+            background: var(--yellow);
+            color: var(--black);
+        }
+
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            opacity: 0.7;
+            margin-bottom: 2rem;
+        }
+
+        .footer-legal {
+            font-size: 0.8rem;
+            opacity: 0.5;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1024px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .lead-content {
+                grid-template-columns: 1fr;
+                max-width: 760px;
+            }
+
+            .lead-copy {
+                text-align: center;
+            }
+
+            .email-form {
+                margin: 0 auto;
+            }
+
+            .pillars,
+            .tiers {
+                grid-template-columns: 1fr;
+            }
+
+            .tier.featured {
+                transform: scale(1);
+            }
+
+            .hero-stats {
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 92vh;
+                padding: 1.25rem;
+            }
+
+            .email-form {
+                flex-direction: column;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                min-height: 400px;
+            }
+
+            .about-image::before {
+                top: -10px;
+                left: -10px;
+                right: 10px;
+                bottom: 10px;
+            }
+
+            .about-image img {
+                height: 400px;
+            }
+
+            .testimonial-card,
+            .tier {
+                padding: 2rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">+200 BARBEROS YA SON JEFES</div>
+            <h1>
+                DEJA DE SER<br>
+                <span class="highlight">EMPLEADO</span><br>
+                DE TU NEGOCIO
+            </h1>
+            <p class="hero-subtitle">
+                El sistema probado que transformó barberos agotados en dueños que facturan +$3M/mes sin vivir atados a la silla.
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number" data-target="1000">0</div>
+                    <div class="stat-label">% Aumento de facturación promedio</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" data-target="90">0</div>
+                    <div class="stat-label">Días para transformar tu barbería</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">+<span data-target="200">0</span></div>
+                    <div class="stat-label">Barberos transformados</div>
+                </div>
+            </div>
+            <a href="#pricing" class="cta-primary">
+                <span>QUIERO SER JEFE AHORA ></span>
+            </a>
+        </div>
+    </section>
+
+    <section class="video-section fade-in">
+        <div class="video-content">
+            <h2>SI TENES UN NEGOCIO ESCUCHA ESTO</h2>
+            <div class="video-wrapper">
+                <a class="video-cover" href="https://www.youtube.com/watch?v=9ICtSrnLr50&t=2s" target="_blank" rel="noopener" aria-label="Abrir video en YouTube">
+                    <img src="assets/youtube-video-cover.webp" alt="Dueño de negocio, ¿eres tú?">
+                    <span class="play-button" aria-hidden="true"></span>
+                    <span class="video-cover-label">VER VIDEO EN YOUTUBE</span>
+                </a>
+            </div>
+            <a class="video-direct-link" href="https://www.youtube.com/watch?v=9ICtSrnLr50&t=2s" target="_blank" rel="noopener">
+                ABRIR VIDEO EN YOUTUBE
+            </a>
+        </div>
+    </section>
+
+    <section class="about-sharim fade-in">
+        <div class="about-content">
+            <div class="about-image">
+                <img src="assets/sharim-lutz.webp" alt="Sharim Lutz">
+            </div>
+            <div class="about-text">
+                <h2>
+                    SOY <span class="accent">SHARIM LUTZ</span><br>
+                    Y SÉ LO QUE ES ESTAR ATRAPADO
+                </h2>
+                <p class="about-story">
+                    Trabajaba 12 horas al día, 6 días a la semana. Mi barbería dependía 100% de mí. Si me enfermaba, no había caja. Si quería tomarme un fin de semana, perdía clientes. Estaba haciendo plata, pero no tenía vida.
+                </p>
+                <p class="about-story">
+                    Hasta que entendí algo: <strong>no tenía un negocio, tenía un trabajo con horario extendido.</strong>
+                </p>
+                <p class="about-story">
+                    Decidí cambiar todo. Estructuré sistemas, delegué, aprendí a liderar de verdad. En 90 días pasé de facturar $800K viviendo para el negocio a facturar $3.2M trabajando 4 días a la semana.
+                </p>
+
+                <div class="about-credentials">
+                    <h3>MIS CREDENCIALES</h3>
+                    <ul>
+                        <li>Dueño de una marca fuerte desde el 2015 con sistema de franquicia</li>
+                        <li>De $600K a $8M/mes en facturación total en 18 meses</li>
+                        <li>Entrené a +200 barberos y dueños de locales</li>
+                        <li>Creador del LS Planner 2026 (vendido a +500 barberos)</li>
+                        <li>Especialista en mentalidad de dueño y sistemas escalables</li>
+                    </ul>
+                </div>
+
+                <p class="about-story">
+                    Ahora ayudo a barberos como vos a hacer lo mismo. No con motivación vacía, sino con un sistema paso a paso probado en el mercado argentino.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="method fade-in">
+        <div class="method-content">
+            <h2>EL MÉTODO JEFES</h2>
+            <p class="method-subtitle">Los 3 pilares que transforman empleados en dueños</p>
+
+            <div class="pillars">
+                <div class="pillar">
+                    <div class="pillar-number">01</div>
+                    <h3>MENTALIDAD JEFE</h3>
+                    <p>
+                        Dejás de pensar como empleado. Aprendés a tomar decisiones de dueño, a liderar sin estar encima de todos 24/7, y a construir una visión de largo plazo que trascienda el día a día.
+                    </p>
+                    <div class="pillar-tags">
+                        <span class="tag">Liderazgo</span>
+                        <span class="tag">Visión</span>
+                        <span class="tag">Decisiones</span>
+                    </div>
+                </div>
+
+                <div class="pillar">
+                    <div class="pillar-number">02</div>
+                    <h3>SISTEMA NEGOCIO</h3>
+                    <p>
+                        Estructurás precios rentables, optimizás tu agenda, creás procesos que funcionan sin vos. Tu barbería empieza a operar como una empresa real con KPIs, márgenes claros y crecimiento medible.
+                    </p>
+                    <div class="pillar-tags">
+                        <span class="tag">Precios</span>
+                        <span class="tag">Procesos</span>
+                        <span class="tag">KPIs</span>
+                    </div>
+                </div>
+
+                <div class="pillar">
+                    <div class="pillar-number">03</div>
+                    <h3>ESCALA A 3M+</h3>
+                    <p>
+                        Marketing que atrae clientes premium en automático, marca personal que te diferencia, equipo que ejecuta sin que estés encima. Abrís múltiples puntos de ingreso y escalás sin sacrificar calidad.
+                    </p>
+                    <div class="pillar-tags">
+                        <span class="tag">Marketing</span>
+                        <span class="tag">Equipo</span>
+                        <span class="tag">Delegar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials fade-in">
+        <div class="testimonials-content">
+            <h2>RESULTADOS REALES</h2>
+            <p class="testimonials-subtitle">Barberos que dejaron de sobrevivir y empezaron a construir</p>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">
+                        "Yo estaba cansado. Abría el local sin ganas, trabajaba todo el día y aun así sentía que no avanzaba. Hubo días que pensé en cerrar todo. Lo que más me ayudó no fue solo vender más, fue volver a tener disciplina y creer otra vez en mí y accionar como bestia."
+                    </p>
+                    <div class="testimonial-result">
+                        $600K -> $1.8M/MES
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" data-initials="AG">
+                            <img src="assets/testimonials/alan-gomez.jpg" alt="Alan Gómez" onerror="this.remove();">
+                        </div>
+                        <div class="author-info">
+                            <h4>Alan Gómez, 25 años</h4>
+                            <p>Dueño de barbería, Córdoba</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">
+                        "Tengo muchas clientas, pero nunca me alcanzaba la plata, toda mi cuenta era un desorden. Empezamos a trabajar números, contenido y ventas. Hoy facturo el doble, contenta que sé cuánto entra y cuánto sale."
+                    </p>
+                    <div class="testimonial-result">
+                        $700K -> $2.7M/MES
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" data-initials="MR">
+                            <img src="assets/testimonials/milagros-rivas.jpg" alt="Milagros Rivas" onerror="this.remove();">
+                        </div>
+                        <div class="author-info">
+                            <h4>Milagros Rivas, 28 años</h4>
+                            <p>Dueña de estudio de uñas, Buenos Aires</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">
+                        "Yo pensaba que el problema era mi ciudad, la competencia o la plata. Pero el problema era que nadie entendía el valor de mi barbería. Me ayudó a cambiar la cabeza, ordenar el negocio y aprender a mostrarme en redes sin parecer desesperado."
+                    </p>
+                    <div class="testimonial-result">
+                        $900K -> $3.3M/MES
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" data-initials="KV">
+                            <img src="assets/testimonials/kevin-vargas.jpg" alt="Kevin Vargas" onerror="this.remove();">
+                        </div>
+                        <div class="author-info">
+                            <h4>Kevin Vargas, 25 años</h4>
+                            <p>Dueño de barbería, Córdoba</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">
+                        "Tenía un gimnasio hermoso pero vacío gran parte del día. No sabía cómo vender sin regalar el servicio. Empezamos a trabajar contenido, estructura y cierres. Hoy tengo más alumnos, mejores clientes y más orden."
+                    </p>
+                    <div class="testimonial-result">
+                        $1M -> $6.2M/MES
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" data-initials="ML">
+                            <img src="assets/testimonials/martina-lopez.jpg" alt="Martina López" onerror="this.remove();">
+                        </div>
+                        <div class="author-info">
+                            <h4>Martina López, 29 años</h4>
+                            <p>Dueña de gimnasio, Córdoba</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">
+                        "Antes subía promos y precios todo el tiempo porque pensaba que eso era marketing. Aprendí a crear contenido que haga que la gente quiera entrar a mi local aunque salga más caro. Dejé de competir por precio."
+                    </p>
+                    <div class="testimonial-result">
+                        $600K -> $1.8M/MES
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" data-initials="TV">
+                            <img src="assets/testimonials/tomas-vera.jpg" alt="Tomás Vera" onerror="this.remove();">
+                        </div>
+                        <div class="author-info">
+                            <h4>Tomás Vera, 24 años</h4>
+                            <p>Barbero independiente, Neuquén</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">
+                        "Tenía miedo de cobrar más porque pensaba que se me iban todos los clientes. Me ayudó a entender el valor de mi trabajo y a confiar más en mí."
+                    </p>
+                    <div class="testimonial-result">
+                        $500K -> $2.4M/MES
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" data-initials="BS">
+                            <img src="assets/testimonials/brenda-sosa.jpg" alt="Brenda Sosa" onerror="this.remove();">
+                        </div>
+                        <div class="author-info">
+                            <h4>Brenda Sosa, 29 años</h4>
+                            <p>Peluquera, La Plata</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="lead-magnet fade-in">
+        <div class="lead-content">
+            <div class="lead-image">
+                <img src="assets/guia-de-barbero-a-dueno.png" alt="Guía práctica De Barbero a Dueño de Barbería">
+            </div>
+            <div class="lead-copy">
+                <h2>DESCARGA GRATIS:<br>LOS 5 ERRORES QUE MATAN TU FACTURACIÓN</h2>
+                <p>
+                    La guía que salvó a +150 barberías de seguir quemándose trabajando como empleados de su propio negocio.
+                </p>
+                <form class="email-form" id="leadForm">
+                    <input
+                        type="email"
+                        class="email-input"
+                        placeholder="Tu mejor email"
+                        required
+                    >
+                    <button type="submit" class="email-submit">
+                        DESCARGAR AHORA
+                    </button>
+                </form>
+                <p class="privacy-note">
+                    No spam. Solo contenido de valor para dueños serios.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing fade-in" id="pricing">
+        <div class="pricing-content">
+            <h2>ELEGÍ TU NIVEL</h2>
+            <p class="pricing-subtitle">Programas diseñados según tu facturación actual y objetivos de crecimiento</p>
+
+            <div class="tiers">
+                <div class="tier">
+                    <div class="tier-image">
+                        <img src="assets/sala-1-fundamentos.png" alt="Sala 1 Fundamentos del Barbero Profesional">
+                    </div>
+                    <div class="tier-badge">SALA</div>
+                    <h3>SALA 1 - FUNDAMENTOS DEL BARBERO PROFESIONAL</h3>
+                    <p class="tier-duration">30 días de trabajo intensivo</p>
+
+                    <div class="tier-price">
+                        <span class="price-old">$150.000</span>
+                        <span class="price-current">$99.000</span>
+                    </div>
+
+                    <ul class="tier-features">
+                        <li>Grupo privado WhatsApp solo dueños activos</li>
+                        <li>2 llamadas grupales mensuales</li>
+                        <li>Marca personal inicial</li>
+                        <li>Planner 2026 Business Edition</li>
+                        <li>Acceso a plantillas y contratos PDF</li>
+                        <li>Descuentos en ebooks</li>
+                    </ul>
+
+                    <a href="https://wa.me/542966685460?text=Hola%20Sharim,%20quiero%20info%20sobre%20SALA" class="tier-cta">
+                        INGRESAR A SALA
+                    </a>
+                </div>
+
+                <div class="tier featured">
+                    <div class="tier-image">
+                        <img src="assets/sala-para-jefes-pileta.jpg" alt="Sharim Lutz en terraza con pileta">
+                    </div>
+                    <div class="tier-badge">MÁS POPULAR</div>
+                    <h3>SALA PARA JEFES</h3>
+                    <p class="tier-duration">60 días de trabajo intensivo</p>
+
+                    <div class="tier-price">
+                        <span class="price-old">$490.000</span>
+                        <span class="price-current">$350.000</span>
+                    </div>
+
+                    <ul class="tier-features">
+                        <li>Una llamada 1:1 para evaluar tu situación</li>
+                        <li>2 llamadas grupales mensuales</li>
+                        <li>Fundamentos de barbero a dueño</li>
+                        <li>Sistema de captación de clientes potenciales</li>
+                        <li>Estructura de precios rentable</li>
+                        <li>Grupo WhatsApp con soporte semanal</li>
+                        <li>Acceso a mi WhatsApp personal 24/7</li>
+                    </ul>
+
+                    <a href="https://wa.me/542966685460?text=Hola%20Sharim,%20quiero%20info%20sobre%20SALA%20PARA%20JEFES" class="tier-cta">
+                        INGRESAR A SALA
+                    </a>
+                </div>
+
+                <div class="tier">
+                    <div class="tier-image">
+                        <img src="assets/sala-black.png" alt="Sala Black 1:1 de Business">
+                    </div>
+                    <div class="tier-badge">ÉLITE</div>
+                    <h3>SALA BLACK</h3>
+                    <p class="tier-duration">90 días de trabajo intensivo</p>
+
+                    <div class="tier-price">
+                        <span class="price-old">$1.550.000</span>
+                        <span class="price-current">$850.000</span>
+                    </div>
+
+                    <ul class="tier-features">
+                        <li>Sesiones 1 a 1 semanales por 90 días</li>
+                        <li>Auditoría completa de tu barbería y números</li>
+                        <li>Estrategia personalizada de escalamiento</li>
+                        <li>Acceso directo a mi WhatsApp 24/7</li>
+                        <li>Sistema de equipo y delegación</li>
+                        <li>Plan de marketing y ads para tu zona</li>
+                        <li>Acceso vitalicio a actualizaciones JEFES</li>
+                    </ul>
+
+                    <a href="https://wa.me/542966685460?text=Hola%20Sharim,%20quiero%20info%20sobre%20SALA%20BLACK" class="tier-cta">
+                        INGRESAR A SALA
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing fade-in" id="ebooks">
+        <div class="pricing-content">
+            <h2>EBOOKS PARA BARBEROS</h2>
+            <p class="pricing-subtitle">Libros digitales para ordenar tu cabeza, tu agenda, tus números y tu crecimiento.</p>
+
+            <div class="tiers">
+                <div class="tier">
+                    <div class="tier-image">
+                        <img src="assets/ebook-algoritmo-silla.png" alt="Ebook El Algoritmo de la Silla">
+                    </div>
+                    <div class="tier-badge">EBOOK</div>
+                    <h3>EL ALGORITMO DE LA SILLA</h3>
+                    <p class="tier-duration">La fórmula mensual para invertir con inteligencia y dejar de improvisar.</p>
+
+                    <div class="tier-price">
+                        <span class="price-current">$47.900</span>
+                    </div>
+
+                    <ul class="tier-features">
+                        <li>Plan para ordenar ingresos y decisiones</li>
+                        <li>Sistema mensual de inversión inteligente</li>
+                        <li>Enfoque para crecer sin quemarte</li>
+                    </ul>
+
+                    <a href="https://wa.me/542966685460?text=Hola%20Sharim,%20quiero%20comprar%20el%20ebook%20El%20Algoritmo%20de%20la%20Silla" class="tier-cta">
+                        COMPRAR EBOOK
+                    </a>
+                </div>
+
+                <div class="tier featured">
+                    <div class="tier-image">
+                        <img src="assets/ebook-ls-planner.png" alt="LS Planner 2026 Business Edition">
+                    </div>
+                    <div class="tier-badge">PLANNER</div>
+                    <h3>LS PLANNER 2026</h3>
+                    <p class="tier-duration">Business Edition para planificar metas, clientes, sistemas y números.</p>
+
+                    <div class="tier-price">
+                        <span class="price-current">$47.900</span>
+                    </div>
+
+                    <ul class="tier-features">
+                        <li>Organización diaria y mensual</li>
+                        <li>Seguimiento de objetivos comerciales</li>
+                        <li>Herramienta para pensar como dueño</li>
+                    </ul>
+
+                    <a href="https://wa.me/542966685460?text=Hola%20Sharim,%20quiero%20comprar%20el%20LS%20Planner%202026" class="tier-cta">
+                        COMPRAR PLANNER
+                    </a>
+                </div>
+
+                <div class="tier">
+                    <div class="tier-image">
+                        <img src="assets/ebook-motor-crecimiento.jpg" alt="Ebook El Motor de Crecimiento">
+                    </div>
+                    <div class="tier-badge">EBOOK</div>
+                    <h3>EL MOTOR DE CRECIMIENTO</h3>
+                    <p class="tier-duration">Guía definitiva para captar clientes, retenerlos y escalar la barbería.</p>
+
+                    <div class="tier-price">
+                        <span class="price-current">$47.900</span>
+                    </div>
+
+                    <ul class="tier-features">
+                        <li>Adquisición de clientes</li>
+                        <li>Reservas, sistemas y experiencia</li>
+                        <li>Retención, reventa y crecimiento</li>
+                    </ul>
+
+                    <a href="https://wa.me/542966685460?text=Hola%20Sharim,%20quiero%20comprar%20el%20ebook%20El%20Motor%20de%20Crecimiento" class="tier-cta">
+                        COMPRAR EBOOK
+                    </a>
+                </div>
+
+                <div class="tier">
+                    <div class="tier-image">
+                        <img src="assets/ebook-marca-franquicia.jpg" alt="Sharim frente a Los Santos Store">
+                    </div>
+                    <div class="tier-badge">EBOOK</div>
+                    <h3>MARCA FUERTE Y FRANQUICIA</h3>
+                    <p class="tier-duration">Cómo construir una marca de barbería con sistema, presencia y expansión.</p>
+
+                    <div class="tier-price">
+                        <span class="price-old">$150.000</span>
+                        <span class="price-current">$80.000</span>
+                    </div>
+
+                    <ul class="tier-features">
+                        <li>Base para crear una marca reconocible</li>
+                        <li>Sistema replicable para crecer</li>
+                        <li>Mentalidad de dueño y expansión</li>
+                    </ul>
+
+                    <a href="https://wa.me/542966685460?text=Hola%20Sharim,%20quiero%20comprar%20el%20ebook%20Marca%20Fuerte%20y%20Franquicia" class="tier-cta">
+                        COMPRAR EBOOK
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">JEFES SISTEMA</div>
+        <p class="footer-tagline">De barbero a dueño en 90 días</p>
+        <p class="footer-legal">
+            © 2026 JEFES Sistema SL - Sharim Lutz. Todos los derechos reservados.<br>
+            Los resultados pueden variar según el esfuerzo y compromiso de cada alumno.
+        </p>
+    </footer>
+
+    <script>
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'), 10);
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+
+        window.addEventListener('load', () => {
+            document.querySelectorAll('[data-target]').forEach(el => {
+                animateCounter(el);
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        document.getElementById('leadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            alert('¡Gracias! Revisá tu email en los próximos minutos. (Guardá este email: ' + email + ')');
+            this.reset();
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
